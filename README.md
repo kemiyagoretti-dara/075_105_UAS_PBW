@@ -81,7 +81,7 @@ Keterangan status:
 
 | No. | Bagian | Tugas dan Tanggung Jawab | Status |
 |---|---|---|---|
-| 1 | Perancangan Database | Menentukan struktur tabel, atribut, primary key, foreign key, dan relasi. | [ ] |
+| 1 | Perancangan Database | Menentukan struktur tabel, atribut, primary key, foreign key, dan relasi. | [ sudah  ] |
 | 2 | Pembuatan Database | Membuat database `pos_toko_db` dan lima tabel utama. | [ sudah ] |
 | 3 | Konfigurasi Database | Mengatur koneksi MySQL menggunakan mysql2/promise dan Connection Pool. | [ ] |
 | 4 | Migration | Membuat dan menjalankan file `migrate.js`. | [ ] |

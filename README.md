@@ -33,8 +33,8 @@ POS Toko merupakan aplikasi berbasis web untuk mengelola inventaris barang dan t
 - JSON API
 
 ## Anggota Kelompok
-1. Mahasiswa 1 – Backend dan Database
-2. Mahasiswa 2 – Frontend dan EJS
+1. Mahasiswa 1 – Auntetikasi dan Sisi Admin
+2. Mahasiswa 2 – Sisi kasir dan Transaksi
 
 ## Tujuan
 Membangun aplikasi Point of Sales (POS) sederhana yang dapat membantu pengelolaan stok barang dan pencatatan transaksi penjualan secara terstruktur, aman, dan efisien.

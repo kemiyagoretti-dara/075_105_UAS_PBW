@@ -64,18 +64,18 @@ Keterangan status:
 | No. | Bagian | Tugas dan Tanggung Jawab | Status |
 |---|---|---|---|
 | 1 | Keranjang Belanja | Membuat fitur memilih, menambah, mengubah jumlah, dan menghapus produk dari keranjang. | [ ] |
-| 2 | Checkout | Membuat proses checkout untuk menyimpan transaksi ke database. | [ ] |
-| 3 | Pengelolaan Stok Otomatis | Mengurangi stok produk setelah transaksi berhasil. | [ ] |
-| 4 | Database Transaction | Menggunakan BEGIN, COMMIT, dan ROLLBACK. | [ ] |
-| 5 | Transaction Service | Membuat service untuk menyimpan transaksi dan detail transaksi. | [ ] |
-| 6 | Transaction Controller | Menangani proses checkout dan riwayat transaksi. | [ ] |
-| 7 | Transaction Routes | Membuat route checkout, riwayat, dan detail transaksi. | [ ] |
-| 8 | Validasi Joi | Membuat validasi data transaksi. | [ ] |
-| 9 | Error Handler | Membuat penanganan error terpusat. | [ ] |
-| 10 | Dashboard Kasir | Membuat halaman utama Kasir. | [ ] |
-| 11 | Halaman Keranjang | Membuat tampilan keranjang dan total harga. | [ ] |
-| 12 | Struk Pembayaran | Membuat halaman struk dan fitur cetak. | [ ] |
-| 13 | Riwayat Transaksi Admin | Membuat halaman daftar transaksi yang dapat diakses Admin. | [ ] |
+| 2 | Checkout | Membuat proses checkout untuk menyimpan transaksi ke database. | [ kode sudah dibuat, belum diuji ] |
+| 3 | Pengelolaan Stok Otomatis | Mengurangi stok produk setelah transaksi berhasil. | [  Membuat proses checkout untuk menyimpan transaksi ke database. | [ kode sudah dibuat, belum diuji] |
+| 4 | Database Transaction | Menggunakan BEGIN, COMMIT, dan ROLLBACK. | [ sudah sibuat] |
+| 5 | Transaction Service | Membuat service untuk menyimpan transaksi dan detail transaksi. | [sudah dibuat ] |
+| 6 | Transaction Controller | Menangani proses checkout dan riwayat transaksi. | [ sudah dibuat, riwayat belum dibuat] |
+| 7 | Transaction Routes | Membuat route checkout, riwayat, dan detail transaksi. | [Route checkout dan struk sudah dibuat riwayat belum dibuat  ] |
+| 8 | Validasi Joi | Membuat validasi data transaksi. | [ sudah dibuat  ] |
+| 9 | Error Handler | Membuat penanganan error terpusat. | [ sudah dibuat] |
+| 10 | Dashboard Kasir | Membuat halaman utama Kasir. | [sudah dibuat dan berhasil ditampilkan ] |
+| 11 | Halaman Keranjang | Membuat tampilan keranjang dan total harga. | [ Tampilan sudah dibuat, fitur belum terhubung ] |
+| 12 | Struk Pembayaran | Membuat halaman struk dan fitur cetak. | [ belum selesai ] |
+| 13 | Riwayat Transaksi Admin | Membuat halaman daftar transaksi yang dapat diakses Admin. | [belum selesai ] |
 
 ## 3. Tugas yang Dikerjakan Bersama
 

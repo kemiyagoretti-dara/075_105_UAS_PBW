@@ -4,29 +4,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Kasir - POS Toko Bahagia</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
+    <title>Dashboard Kasir - Skincare Bahagia</title>
 
-    <nav class="navbar navbar-dark bg-primary">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #fff5f8;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background-color: #e879a5;
+        }
+
+        .navbar-brand {
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .welcome-title {
+            color: #c94f83;
+            font-weight: bold;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card h5 {
+            color: #c94f83;
+            font-weight: bold;
+        }
+
+        .btn-pink {
+            background-color: #e879a5;
+            color: white;
+            border: none;
+        }
+
+        .btn-pink:hover {
+            background-color: #d65c8d;
+            color: white;
+        }
+.btn-yellow {
+    background-color: #f6df91;
+    color: #765d20;
+    border: none;
+}
+
+.btn-yellow:hover {
+    background-color: #edcf70;
+    color: #765d20;
+}
+
+        .welcome-box {
+            background-color: #ffe0eb;
+            border-radius: 15px;
+            padding: 25px;
+        }
+        /* Aksen kuning pada kartu keranjang */
+.cart-card {
+
+    border-top: 5px solid #ffd966;
+    background-color: #fffbea;
+}
+
+/* Aksen pink pada kartu produk */
+.product-card {
+    border-top: 5px solid #e879a5;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark">
         <div class="container">
-            <span class="navbar-brand fw-bold">POS TOKO BAHAGIA</span>
-            <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+            <span class="navbar-brand fw-bold">
+                SKINCARE BAHAGIA
+            </span>
+
+            <a href="/logout" class="btn btn-outline-light btn-sm">
+                Logout
+            </a>
         </div>
     </nav>
 
     <div class="container mt-4">
-        <h3>Dashboard Kasir</h3>
-        <p class="text-muted">Selamat datang di halaman kasir Toko Bahagia.</p>
+
+        <div class="welcome-box">
+            <h3 class="welcome-title">Dashboard Kasir</h3>
+            <p class="mb-0">
+                Selamat datang di Skincare Bahagia.
+                Silakan pilih produk skincare yang ingin dibeli pelanggan.
+            </p>
+        </div>
 
         <div class="row mt-4">
+
             <div class="col-md-6 mb-3">
-                <div class="card shadow-sm">
+                <div class="card shadow-sm h-100 cart-card">
                     <div class="card-body">
                         <h5>Daftar Produk</h5>
-                        <p>Lihat dan pilih produk yang ingin dibeli pelanggan.</p>
-                        <a href="/kasir/produk" class="btn btn-primary">
+                        <p>
+                            Lihat dan pilih berbagai produk skincare
+                            yang tersedia di toko.
+                        </p>
+
+                        <a href="/kasir/produk" class="btn btn-pink">
                             Pilih Produk
                         </a>
                     </div>
@@ -34,16 +132,21 @@
             </div>
 
             <div class="col-md-6 mb-3">
-                <div class="card shadow-sm">
+                <div class="card shadow-sm h-100 cart-card">
                     <div class="card-body">
                         <h5>Keranjang Belanja</h5>
-                        <p>Lihat produk yang sudah dipilih sebelum checkout.</p>
-                        <a href="/kasir/keranjang" class="btn btn-success">
+                        <p>
+                            Lihat produk yang sudah dipilih
+                            sebelum melakukan checkout.
+                        </p>
+
+                        <a href="/kasir/keranjang" class="btn btn-yellow">
                             Buka Keranjang
                         </a>
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 

@@ -24,9 +24,9 @@ async function createTransaction(userId, cartItems) {
 
             const [products] = await connection.execute(
                 `SELECT id, name, price, stock
-                 FROM products
-                 WHERE id = ?
-                 FOR UPDATE`,
+                FROM products
+                WHERE id = ?
+                FOR UPDATE`,
                 [item.id]
             );
 
@@ -57,7 +57,7 @@ async function createTransaction(userId, cartItems) {
         // Menyimpan transaksi utama
         const [transaction] = await connection.execute(
             `INSERT INTO transactions (user_id, total_price)
-             VALUES (?, ?)`,
+            VALUES (?, ?)`,
             [userId, totalPrice]
         );
 
@@ -67,8 +67,8 @@ async function createTransaction(userId, cartItems) {
         for (const item of details) {
             await connection.execute(
                 `INSERT INTO transaction_details
-                 (transaction_id, product_id, product_name, quantity, price, subtotal)
-                 VALUES (?, ?, ?, ?, ?, ?)`,
+                (transaction_id, product_id, product_name, quantity, price, subtotal)
+                VALUES (?, ?, ?, ?, ?, ?)`,
                 [
                     transactionId,
                     item.productId,
@@ -82,8 +82,8 @@ async function createTransaction(userId, cartItems) {
             // Mengurangi stok produk
             const [result] = await connection.execute(
                 `UPDATE products
-                 SET stock = stock - ?
-                 WHERE id = ? AND stock >= ?`,
+                SET stock = stock - ?
+                WHERE id = ? AND stock >= ?`,
                 [item.quantity, item.productId, item.quantity]
             );
 

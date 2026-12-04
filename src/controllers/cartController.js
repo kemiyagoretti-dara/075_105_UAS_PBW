@@ -27,8 +27,8 @@ const CartController = {
 
             const [products] = await db.execute(
                 `SELECT id, name, price, stock
-                 FROM products
-                 WHERE id = ?`,
+                FROM products
+                WHERE id = ?`,
                 [productId]
             );
 

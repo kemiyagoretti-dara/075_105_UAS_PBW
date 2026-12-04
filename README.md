@@ -85,7 +85,7 @@ Keterangan status:
 | 2 | Pembuatan Database | Membuat database `pos_toko_db` dan lima tabel utama. | [ sudah ] |
 | 3 | Konfigurasi Database | Mengatur koneksi MySQL menggunakan mysql2/promise dan Connection Pool. | [ sudah ] |
 | 4 | Migration | Membuat dan menjalankan file `migrate.js`. | [ sudah  ] |
-| 5 | Konfigurasi Express | Mengatur app.js, middleware, EJS, static files, dan routes. | [ ] |
+| 5 | Konfigurasi Express | Mengatur app.js, middleware, EJS, static files, dan routes. | [ sudah ] |
 | 6 | Integrasi Sistem | Menggabungkan fitur Mahasiswa 1 dan Mahasiswa 2. | [ ] |
 | 7 | Pengujian Sistem | Menguji fitur, validasi, hak akses, dan transaksi. | [ ] |
 | 8 | Dokumentasi | Menyusun README, laporan, dan dokumentasi aplikasi. | [ ] |

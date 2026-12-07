@@ -1,0 +1,55 @@
+<%- include('../partials/header', { title: title }) %>
+
+<h3 class="mb-4">Kategori Produk</h3>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="mb-3">Tambah Kategori</h5>
+        <form action="/admin/categories" method="POST">
+          <div class="mb-3">
+            <label for="name" class="form-label">Nama Kategori</label>
+            <input type="text" class="form-control" id="name" name="name"
+                   value="<%= (typeof old !== 'undefined' && old && old.name) ? old.name : '' %>">
+          </div>
+          <button type="submit" class="btn btn-skincare w-100">Tambah</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <% if (categories.length === 0) { %>
+          <p class="text-muted mb-0">Belum ada kategori.</p>
+        <% } else { %>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead><tr><th>#</th><th>Nama</th><th class="text-center">Jumlah Produk</th><th class="text-end">Aksi</th></tr></thead>
+              <tbody>
+                <% categories.forEach((c, i) => { %>
+                  <tr>
+                    <td><%= i + 1 %></td>
+                    <td><%= c.name %></td>
+                    <td class="text-center"><%= c.total_products %></td>
+                    <td class="text-end">
+                      <a href="/admin/categories/<%= c.id %>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+                      <form action="/admin/categories/<%= c.id %>/delete" method="POST" class="d-inline"
+                            onsubmit="return confirm('Hapus kategori ini? Produknya akan menjadi tanpa kategori.')">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

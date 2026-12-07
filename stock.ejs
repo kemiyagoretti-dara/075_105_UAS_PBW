@@ -1,0 +1,37 @@
+<%- include('../partials/header', { title: title }) %>
+
+<h3 class="mb-1">Manajemen Stok</h3>
+<p class="text-muted mb-4">Diurutkan dari stok paling sedikit. Stok &lt;= <%= lowStock %> ditandai merah.</p>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <% if (products.length === 0) { %>
+      <p class="text-muted mb-0">Belum ada produk.</p>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead><tr><th>Produk</th><th>Kategori</th><th class="text-center">Stok Saat Ini</th><th style="width:260px">Ubah Stok</th></tr></thead>
+          <tbody>
+            <% products.forEach(p => { %>
+              <tr>
+                <td><%= p.name %></td>
+                <td><%= p.category_name || '-' %></td>
+                <td class="text-center">
+                  <span class="badge <%= p.stock <= lowStock ? 'text-bg-danger' : 'text-bg-success' %>"><%= p.stock %></span>
+                </td>
+                <td>
+                  <form action="/admin/stock/<%= p.id %>" method="POST" class="d-flex gap-2">
+                    <input type="text" class="form-control form-control-sm" name="stock" placeholder="Stok baru">
+                    <button type="submit" class="btn btn-sm btn-skincare">Simpan</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

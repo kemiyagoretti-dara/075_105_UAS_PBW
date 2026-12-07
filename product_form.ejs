@@ -1,0 +1,49 @@
+<%- include('../partials/header', { title: title }) %>
+
+<%
+  // isian form: data lama (kalau validasi gagal) menimpa data produk
+  const v = Object.assign({ name: '', price: '', stock: '', category_id: '' }, product || {}, (typeof old !== 'undefined' && old) ? old : {});
+%>
+
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h4 class="mb-4"><%= product ? 'Edit Produk' : 'Tambah Produk' %></h4>
+
+        <form action="<%= formAction %>" method="POST">
+          <div class="mb-3">
+            <label for="name" class="form-label">Nama Produk</label>
+            <input type="text" class="form-control" id="name" name="name" value="<%= v.name %>">
+          </div>
+
+          <div class="mb-3">
+            <label for="category_id" class="form-label">Kategori</label>
+            <select class="form-select" id="category_id" name="category_id">
+              <option value="">-- Tanpa kategori --</option>
+              <% categories.forEach(c => { %>
+                <option value="<%= c.id %>" <%= String(v.category_id) === String(c.id) ? 'selected' : '' %>><%= c.name %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="price" class="form-label">Harga (Rp)</label>
+              <input type="text" class="form-control" id="price" name="price" value="<%= v.price %>">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="stock" class="form-label">Stok</label>
+              <input type="text" class="form-control" id="stock" name="stock" value="<%= v.stock %>">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-skincare">Simpan</button>
+          <a href="/admin/products" class="btn btn-outline-secondary">Batal</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

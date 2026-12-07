@@ -1,0 +1,65 @@
+<%- include('../partials/header', { title: title }) %>
+
+<h3 class="mb-4">Dashboard Admin</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small">Total Produk</div>
+      <div class="fs-2 fw-bold"><%= summary.totalProducts %></div>
+      <a href="/admin/products" class="small">Kelola produk</a>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small">Total Kategori</div>
+      <div class="fs-2 fw-bold"><%= summary.totalCategories %></div>
+      <a href="/admin/categories" class="small">Kelola kategori</a>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small">Stok Menipis</div>
+      <div class="fs-2 fw-bold <%= summary.lowStock > 0 ? 'text-danger' : '' %>"><%= summary.lowStock %></div>
+      <a href="/admin/stock" class="small">Cek stok</a>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <div class="text-muted small">Total Penjualan</div>
+      <div class="fs-4 fw-bold"><%= rupiah(summary.revenue) %></div>
+      <div class="small text-muted"><%= summary.totalTransactions %> transaksi</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="mb-0">Transaksi Terbaru</h5>
+      <a href="/admin/transactions" class="btn btn-sm btn-outline-secondary">Lihat semua</a>
+    </div>
+
+    <% if (recent.length === 0) { %>
+      <p class="text-muted mb-0">Belum ada transaksi.</p>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead><tr><th>No</th><th>Waktu</th><th>Kasir</th><th class="text-end">Total</th></tr></thead>
+          <tbody>
+            <% recent.forEach(t => { %>
+              <tr>
+                <td>#<%= t.id %></td>
+                <td><%= new Date(t.created_at).toLocaleString('id-ID') %></td>
+                <td><%= t.cashier_name || '-' %></td>
+                <td class="text-end"><%= rupiah(t.total_amount) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
